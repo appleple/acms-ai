@@ -7,9 +7,12 @@
 
   ※ BEGIN_MODULE でラップすると Template::render() が走り、JS 内の「同一行で開閉する
      中身ありの波括弧 {...}」を変数とみなして削除してしまう（loadBundle の {once:true}
-     等が消えて構文崩壊する）。そのためモジュール化せず素の <script> として注入し、
+     等が消えて構文崩壊する）。そのためモジュール化せず素の script 要素として注入し、
      authorized 判定は PHP（ServiceProvider）側で行う。%{AI_JS}/%{AI_CSS} はグローバル
      変数置換のため module 不要で解決される。
+
+  ※ このコメント内に script の開始タグを書かないこと。出力設定「HTMLコメントの削除」が有効だと、
+     本体がコメントの終わりを見誤り、次のコメントまでの HTML を丸ごと削除してしまう。
 -->
 <script>
 (function () {
